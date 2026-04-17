@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Negara</title>
+</head>
+<body>
+
+<h1>Data Negara</h1>
+<button onclick="ambil()">Klik</button>
+
+<script>
+function ambil() {
+  fetch("https://restcountries.com/v3.1/all")
+    .then((r) => r.json())
+    .then((d) => {
+      console.log(d);
+      for (let i = 0; i < d.length; i++) {
+        document.write(d[i].name.common + "<br>");
+      }
+    });
+}
+</script>
+
+</body>
+</html>

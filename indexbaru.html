@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Data Negara</title>
+</head>
+<body>
+
+<h1>Daftar Negara</h1>
+<button onclick="loadCountries()">Ambil Data</button>
+
+<ul id="list"></ul>
+
+<script>
+const API_URL = "https://restcountries.com/v3.1/all";
+
+// Ambil data dari API
+async function fetchCountries() {
+  try {
+    const response = await fetch(API_URL);
+    return await response.json();
+  } catch (error) {
+    console.error("Gagal mengambil data:", error);
+  }
+}
+
+// Tampilkan ke HTML
+function displayCountries(countries) {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  countries.forEach(country => {
+    const li = document.createElement("li");
+    li.textContent = country.name.common;
+    list.appendChild(li);
+  });
+}
+
+// Fungsi utama
+async function loadCountries() {
+  const countries = await fetchCountries();
+  if (countries) {
+    displayCountries(countries);
+  }
+}
+</script>
+
+</body>
+</html>
